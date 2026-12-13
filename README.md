@@ -22,8 +22,7 @@ proves the plumbing on the phone:
 
 Speech recognition is not in yet, and the phone test is still
 pending. The prompt card, scoring, difficulty presets, and learned
-word persistence come after the spike gates pass. The icon is a
-placeholder for the spike.
+word persistence come after the spike gates pass.
 
 ## Commands
 
