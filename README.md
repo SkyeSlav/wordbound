@@ -1,7 +1,7 @@
 # Wordbound
 
 <p align="center">
-  <img src="icon.png" alt="Wordbound icon: white speech bubble with amber voice waveform bars" width="180" style="image-rendering: pixelated;">
+  <img src="logo.png" alt="Wordbound logo: white speech bubble with amber voice waveform bars" width="180">
 </p>
 
 Bound by words: say it to keep it.
