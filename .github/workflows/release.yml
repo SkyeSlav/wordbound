@@ -1,0 +1,52 @@
+name: Release
+# Builds the .smod from source and attaches it to the release for the
+# tag. Runs on v* tags and manual dispatch only. The build tool is
+# cargo-sunrise-mod from the sunrise-org/sunrise repository, pinned to
+# the same Sunrise revision the mod manifest pins.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to attach the build to"
+        required: true
+        default: "v0.1.0"
+  push:
+    tags: ["v*"]
+
+jobs:
+  build-smod:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install cargo-sunrise-mod (pinned)
+        run: >-
+          cargo install --locked --git https://github.com/sunrise-org/sunrise
+          --rev 814d486a73389a36d02a4e5b1e04e43edd13a439 cargo-sunrise-mod
+      - name: Check the mod (fetches the pinned SDK)
+        run: cargo sunrise-mod check
+      - name: Run tests
+        run: cargo test -- --test-threads=1
+      - name: Build the .smod
+        run: cargo sunrise-mod build
+      - name: Name the asset after the tag
+        run: |
+          TAG="${{ inputs.tag || github.ref_name }}"
+          VERSION="${TAG#v}"
+          cp target/sunrise-mod/wordbound.smod "wordbound-${VERSION}.smod"
+          ls -l "wordbound-${VERSION}.smod"
+          sha256sum "wordbound-${VERSION}.smod"
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.tag || github.ref_name }}
+          body: |
+            Wordbound ${{ inputs.tag || github.ref_name }} is a Phase 0 spike build, not the finished mod. It proves microphone capture, new-item detection, and server-half deletion on the phone. Speech recognition is not in yet, and the phone test is pending.
+
+            Commands: `/wordbound mic`, `/wordbound delete`, `/wordbound status`.
+
+            Install: add the `.smod` below as a local mod in the Starling Preview launcher, enable Wordbound, and compile if asked. Microphone audio stays on your device.
+
+            Asset: `wordbound-0.1.0.smod` for the v0.1.0 tag (the asset name follows the tag version).
+          files: wordbound-*.smod

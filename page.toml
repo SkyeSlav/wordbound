@@ -1,0 +1,2 @@
+summary = "Bound by words: say it to keep it."
+description = "This 0.1.0 is a Phase 0 spike build (microphone, detection, and deletion proofs), not the finished mod. Commands /wordbound mic, /wordbound delete, and /wordbound status prove microphone capture, new-item detection, and singleplayer deletion. Audio stays on the device."

@@ -1,0 +1,16 @@
+id = "wordbound"
+name = "Wordbound"
+version = "0.1.0"
+description = "Bound by words: say it to keep it. This 0.1.0 is a Phase 0 spike build (microphone, detection, and deletion proofs), not the finished mod. Uses the microphone only when you run /wordbound mic; audio stays on your device."
+authors = ["SkyeSlav"]
+license = "MIT"
+# A native mod: Rust in src/, compiled by `cargo sunrise-mod build` against the game build [native] pins, beside data/ and assets/.
+# Both halves: the client prompts and detects, the server half deletes in an integrated world.
+side = "both"
+api = "0.2"
+capabilities = ["registries"]
+
+[native]
+game = "26.3"
+sunrise = "814d486a73389a36d02a4e5b1e04e43edd13a439"
+mixins = "e59da9094f0c2fdda6c627fe9eff22dec6a906f0"

@@ -1,0 +1,8 @@
+# Rust build output
+/target/
+
+# SDK fetched by cargo sunrise-mod commands
+/.sunrise/
+
+# Built mod packages are release assets, not source
+*.smod
