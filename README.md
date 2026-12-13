@@ -1,5 +1,9 @@
 # Wordbound
 
+<p align="center">
+  <img src="icon.png" alt="Wordbound icon: white speech bubble with amber voice waveform bars" width="180" style="image-rendering: pixelated;">
+</p>
+
 Bound by words: say it to keep it.
 
 Wordbound is a language-learning challenge mod for Sunrise, played on
